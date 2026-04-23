@@ -28,6 +28,8 @@ public class VehiculoCombustible: Vehiculo
 
     public override double CalcularConsumo(double kilometros)
     {
-        return kilometros * kilometrosPorLitro;
+        double litrosExtraConsumidos =(GetAnio() < 2021) ? litrosExtra : 0;
+        double calculoLitrosExtra = (kilometros / 15) * litrosExtraConsumidos;
+        return (kilometros / kilometrosPorLitro) + calculoLitrosExtra;
     }
 }
